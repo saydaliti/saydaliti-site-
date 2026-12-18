@@ -1,6 +1,6 @@
 /* صيدليتي — الموقع التسويقي saydaliti.site (v1.31 redesign). The shared brand (colors, Cairo, base buttons and
    fields) comes from brand/brand.css (copied from web_brand/ by scripts/sync_web_brand.cjs); this file is the page
-   layout. Follows the phone's light/dark setting. No inline styles anywhere (CSP style-src 'self'). */
+   layout. One light look only (no dark mode). No inline styles anywhere (CSP style-src 'self'). */
 @import "./brand/brand.css";
 
 :root {
@@ -8,11 +8,6 @@
   --hero-text: #cfe9dc;
   --nav-h: 64px;
   --soft: #eef5f0;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --soft: #132a1d;
-  }
 }
 html {
   scroll-behavior: smooth;
@@ -792,15 +787,6 @@ footer.site .logo {
   height: 28px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .soon {
-    background: #3a2f12;
-    color: #f2d27a;
-  }
-  .faq-list summary::after {
-    color: var(--mint-ink);
-  }
-}
 @media (max-width: 960px) {
   .why-grid,
   .plan-grid {
