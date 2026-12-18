@@ -8,6 +8,11 @@
   --hero-text: #cfe9dc;
   --nav-h: 64px;
   --soft: #eef5f0;
+  /* green edges for white boxes on a white / pale background (v1.31: «حدّد المربعات بالأخضر») */
+  --edge: #6fae8c; /* 2.59:1 on white — box outlines */
+  --edge-w: 1px; /* explicit: Chromium already draws 1.5px as 1px; this keeps Safari/Firefox the same */
+  --edge-field: #4f9672; /* 3.54:1 on white — form fields (WCAG 1.4.11 needs ≥ 3:1) */
+  --mint-soft: #e3f8ec; /* plain light-mint page background (muted text 4.91:1, brand green 8.56:1) */
 }
 html {
   scroll-behavior: smooth;
@@ -23,9 +28,11 @@ html {
     transition: none !important;
   }
 }
+/* the whole page sits on plain light mint; only the hero (and the trial band) are dark green */
+html,
 body {
   margin: 0;
-  background: var(--card);
+  background: var(--mint-soft);
 }
 main {
   padding: 0; /* brand.css pads the apps' <main>; the site's sections run edge to edge */
@@ -276,8 +283,8 @@ select:focus-visible,
 
 /* ---------------------------------------------------------------- trust strip */
 .trust {
-  background: var(--soft);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -345,8 +352,29 @@ main h2 {
 }
 .card {
   background: var(--card);
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   border-radius: 18px;
+}
+
+/* hover: a box's green edge darkens to the brand green (mouse only — a tap on a phone leaves nothing behind) */
+@media (hover: hover) {
+  .why-grid .card:hover,
+  .mini:hover,
+  .plan:not(.hl):hover,
+  .faq-list details:hover,
+  .card.ask:hover,
+  .tab:not([aria-selected="true"]):hover {
+    border-color: var(--primary);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .mini,
+  .plan,
+  .faq-list details,
+  .tab {
+    transition: border-color 0.15s;
+  }
 }
 
 /* why */
@@ -377,12 +405,6 @@ main h2 {
 }
 
 /* features: tabs */
-.features {
-  background: var(--bg);
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: center top;
-}
 .features h2 {
   color: var(--primary);
 }
@@ -402,7 +424,7 @@ main h2 {
   gap: 8px;
   padding: 9px 18px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   background: var(--card);
   color: var(--muted);
   font: inherit;
@@ -423,7 +445,7 @@ main h2 {
   gap: 36px;
   align-items: center;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   border-radius: 22px;
   padding: 32px;
   margin-top: 18px;
@@ -441,7 +463,7 @@ main h2 {
 }
 .browser {
   margin: 0;
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   border-radius: 14px;
   overflow: hidden;
   background: var(--card);
@@ -454,7 +476,7 @@ main h2 {
   height: 26px;
   padding: 0 12px;
   background: var(--soft);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--edge);
 }
 .browser .bar i {
   width: 9px;
@@ -496,7 +518,7 @@ main h2 {
 }
 .mini {
   background: var(--card);
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   border-radius: 16px;
   padding: 16px;
 }
@@ -522,7 +544,7 @@ main h2 {
   display: flex;
   flex-direction: column;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   border-radius: 20px;
   padding: 22px 20px 20px;
 }
@@ -576,9 +598,6 @@ main h2 {
 }
 
 /* faq: two columns, native details/summary with a +/− mark */
-.faq {
-  background: var(--bg);
-}
 .faq-grid {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
@@ -615,7 +634,7 @@ main h2 {
 }
 .faq-list details {
   background: var(--card);
-  border: 1px solid var(--line);
+  border: var(--edge-w) solid var(--edge);
   border-radius: 16px;
   padding: 0 18px;
 }
@@ -695,6 +714,7 @@ main h2 {
 .form select {
   width: 100%;
   box-sizing: border-box;
+  border-color: var(--edge-field);
 }
 .form .invalid {
   border-color: var(--danger);
