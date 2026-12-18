@@ -1,0 +1,129 @@
+// صيدليتي — الموقع التسويقي saydaliti.site. The content is plain HTML (search engines read it); this script only:
+// fills the form choices, sends the trial request to the Edge Function `lead`, prepares the WhatsApp links with a
+// ready message, and shows a tidy frame where a feature picture is not there yet.
+import "./styles.css";
+import { FUNCTIONS_URL, SALES_PHONE } from "./config";
+import { BRANCH_CHOICES, GOVERNORATES, toWaDigits, validateLead, whatsappLink } from "./lead-rules";
+
+const WA = toWaDigits(SALES_PHONE);
+
+/** an Arabic message written by the `lead` function — the only error text shown as is (never a browser's English) */
+class ServerMessage extends Error {}
+const HELLO = "أهلاً، عايز أعرف تفاصيل برنامج صيدليتي وأطلب تجربة.";
+
+export function trialMessage(f: { pharmacyName?: string; contactName?: string; phone?: string; governorate?: string; branches?: string }): string {
+  const lines = ["أهلاً، عايز أطلب تجربة برنامج صيدليتي."];
+  if (f.pharmacyName) lines.push(`الصيدلية: ${f.pharmacyName}`);
+  if (f.contactName) lines.push(`الاسم: ${f.contactName}`);
+  if (f.phone) lines.push(`الموبايل: ${f.phone}`);
+  if (f.governorate) lines.push(`المحافظة: ${f.governorate}`);
+  if (f.branches) lines.push(`الفروع: ${f.branches}`);
+  return lines.join("\n");
+}
+
+function setWhatsappLinks(): void {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-wa]")) a.href = whatsappLink(WA, HELLO);
+}
+
+/** a feature picture that is missing → a calm frame with its caption (never a broken-image icon) */
+function guardShots(): void {
+  for (const img of document.querySelectorAll<HTMLImageElement>("img[data-shot]")) {
+    const fallback = () => {
+      const box = document.createElement("div");
+      box.className = "shot-missing";
+      box.textContent = img.alt || "صيدليتي";
+      img.replaceWith(box);
+    };
+    if (img.complete && img.naturalWidth === 0) fallback();
+    else img.addEventListener("error", fallback, { once: true });
+  }
+}
+
+function fillChoices(form: HTMLFormElement): void {
+  const gov = form.elements.namedItem("governorate") as HTMLSelectElement;
+  for (const g of GOVERNORATES) gov.add(new Option(g, g));
+  gov.add(new Option("أخرى", "أخرى"));
+  const br = form.elements.namedItem("branches") as HTMLSelectElement;
+  for (const b of BRANCH_CHOICES) br.add(new Option(b, b));
+}
+
+function values(form: HTMLFormElement): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of new FormData(form).entries()) out[k] = String(v);
+  return out;
+}
+
+/** one request at a time (Enter pressed again while the first is on its way sends nothing more) */
+let sending = false;
+
+async function submit(form: HTMLFormElement): Promise<void> {
+  if (sending) return;
+  const msg = form.querySelector<HTMLElement>(".form-msg")!;
+  const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  const v = values(form);
+  const check = validateLead(v);
+  for (const el of form.querySelectorAll(".invalid")) el.classList.remove("invalid");
+  if (!check.ok && !("bot" in check)) {
+    msg.className = "form-msg error";
+    msg.textContent = check.error;
+    const bad = form.elements.namedItem(check.field) as HTMLInputElement | null;
+    bad?.classList.add("invalid");
+    bad?.focus();
+    return;
+  }
+  sending = true;
+  btn.disabled = true;
+  btn.textContent = "بيتبعت…";
+  msg.className = "form-msg";
+  msg.textContent = "";
+  try {
+    const res = await fetch(`${FUNCTIONS_URL}/lead`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(v),
+      credentials: "omit",
+      cache: "no-store",
+    });
+    let data: any = null;
+    try {
+      data = await res.json();
+    } catch {
+      // not JSON
+    }
+    if (!res.ok || !data || data.ok !== true) throw new ServerMessage(data && typeof data.error === "string" ? data.error : "");
+    form.reset();
+    msg.className = "form-msg ok";
+    msg.textContent = "وصلنا طلبك ✓ هنكلمك قريب على رقمك. لو مستعجل كلّمنا واتساب.";
+    btn.textContent = "اتبعت ✓";
+  } catch (e) {
+    // the request did not reach us: the same details go by WhatsApp instead (nothing is lost)
+    const reason = e instanceof ServerMessage && e.message ? e.message : "مقدرناش نبعت الطلب دلوقتي.";
+    msg.className = "form-msg error";
+    msg.textContent = `${reason} `;
+    const a = document.createElement("a");
+    a.href = whatsappLink(WA, trialMessage(v));
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "ابعت نفس البيانات واتساب";
+    msg.append(a);
+    btn.disabled = false;
+    btn.textContent = "اطلب التجربة";
+  } finally {
+    sending = false;
+  }
+}
+
+function start(): void {
+  setWhatsappLinks();
+  guardShots();
+  const form = document.getElementById("lead-form") as HTMLFormElement | null;
+  if (form) {
+    fillChoices(form);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      void submit(form);
+    });
+  }
+}
+
+start();
