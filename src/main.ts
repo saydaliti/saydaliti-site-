@@ -1,6 +1,7 @@
 // صيدليتي — الموقع التسويقي saydaliti.site. The content is plain HTML (search engines read it); this script only:
 // fills the form choices, sends the trial request to the Edge Function `lead`, prepares the WhatsApp links with a
-// ready message, and shows a tidy frame where a feature picture is not there yet.
+// ready message, shows a tidy frame where a feature picture is not there yet, runs the feature tabs (WAI-ARIA, keyboard)
+// and turns the top bar white once the hero has scrolled away. Without JavaScript every feature panel is simply shown.
 import "./styles.css";
 import { FUNCTIONS_URL, SALES_PHONE } from "./config";
 import { BRANCH_CHOICES, GOVERNORATES, toWaDigits, validateLead, whatsappLink } from "./lead-rules";
@@ -113,9 +114,59 @@ async function submit(form: HTMLFormElement): Promise<void> {
   }
 }
 
+/** WAI-ARIA tabs: click, ←/→ (RTL-aware), Home/End. Only the chosen panel is shown; the others keep their text in the page. */
+export function setupTabs(root: HTMLElement | null): void {
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls") || ""));
+  if (!tabs.length || panels.some((p) => !p)) return; // markup incomplete: leave every panel visible
+  const select = (i: number, focus: boolean) => {
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j]!.hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i, false));
+    t.addEventListener("keydown", (e) => {
+      const rtl = getComputedStyle(root).direction === "rtl";
+      const next = (d: number) => (i + d + tabs.length) % tabs.length;
+      let to = -1;
+      if (e.key === "ArrowLeft") to = next(rtl ? 1 : -1);
+      else if (e.key === "ArrowRight") to = next(rtl ? -1 : 1);
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = tabs.length - 1;
+      if (to >= 0) {
+        e.preventDefault();
+        select(to, true);
+      }
+    });
+  });
+  const first = Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"));
+  select(first, false);
+  root.classList.add("ready");
+}
+
+/** the top bar is dark over the green hero and turns white once the hero has scrolled away */
+function setupNav(): void {
+  const nav = document.getElementById("nav");
+  const hero = document.querySelector(".hero");
+  if (!nav || !hero || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => nav.classList.toggle("scrolled", !entry.isIntersecting),
+    { rootMargin: `-${nav.offsetHeight || 64}px 0px 0px 0px` }
+  );
+  io.observe(hero);
+}
+
 function start(): void {
   setWhatsappLinks();
   guardShots();
+  setupTabs(document.getElementById("feature-tabs"));
+  setupNav();
   const form = document.getElementById("lead-form") as HTMLFormElement | null;
   if (form) {
     fillChoices(form);
