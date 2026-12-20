@@ -672,6 +672,52 @@ main h2 {
   margin: 0 0 16px;
 }
 
+/* download: two boxes (Windows / Android), the four steps to a trial code, one WhatsApp button */
+.download .chip {
+  display: table;
+  margin: 0 auto 10px;
+}
+.dl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.dl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 18px;
+}
+.dl h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.dl .for {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.dl .tiny {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.dl-steps {
+  max-width: 860px;
+  margin: 22px auto 0;
+  padding-inline-start: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+}
+.dl-ask {
+  text-align: center;
+  margin: 20px 0 0;
+}
+
 /* trial */
 .final {
   background: radial-gradient(700px 300px at 80% 0, #2f6b49 0, transparent 60%), linear-gradient(160deg, var(--brand), var(--brand-deep));
@@ -823,6 +869,10 @@ footer.site .logo {
   }
 }
 @media (max-width: 760px) {
+  .dl-grid,
+  .dl-steps {
+    grid-template-columns: 1fr;
+  }
   .hero .wrap,
   .final {
     grid-template-columns: 1fr;

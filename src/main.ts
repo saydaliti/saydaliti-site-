@@ -11,6 +11,8 @@ const WA = toWaDigits(SALES_PHONE);
 /** an Arabic message written by the `lead` function — the only error text shown as is (never a browser's English) */
 class ServerMessage extends Error {}
 const HELLO = "أهلاً، عايز أعرف تفاصيل برنامج صيدليتي وأطلب تجربة.";
+/** the download section: the customer already has the program and sends the device code it shows */
+const DOWNLOAD_HELLO = "أهلاً، نزّلت برنامج صيدليتي وعايز كود تجربة مجانية.\nكود الجهاز: ";
 
 export function trialMessage(f: { pharmacyName?: string; contactName?: string; phone?: string; governorate?: string; branches?: string }): string {
   const lines = ["أهلاً، عايز أطلب تجربة برنامج صيدليتي."];
@@ -23,7 +25,9 @@ export function trialMessage(f: { pharmacyName?: string; contactName?: string; p
 }
 
 function setWhatsappLinks(): void {
-  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-wa]")) a.href = whatsappLink(WA, HELLO);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-wa]")) {
+    a.href = whatsappLink(WA, a.dataset.wa === "download" ? DOWNLOAD_HELLO : HELLO);
+  }
 }
 
 /** a feature picture that is missing → a calm frame with its caption (never a broken-image icon) */
