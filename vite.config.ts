@@ -10,6 +10,7 @@ export const CSP = [
   "style-src 'self'",
   "img-src 'self' data:",
   "font-src 'self'",
+  "media-src 'self'",
   `connect-src ${SUPABASE_URL}`,
   "object-src 'none'",
   "base-uri 'none'",
