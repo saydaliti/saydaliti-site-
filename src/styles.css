@@ -377,6 +377,37 @@ main h2 {
   }
 }
 
+/* demo video: the desktop walkthrough (with voice), under the hero */
+.demo h2 {
+  color: var(--primary);
+}
+.demo .sub {
+  max-width: 680px;
+  margin: 0 auto 26px;
+}
+.demo-video {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.demo-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #224e35;
+}
+.demo-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .demo-video.browser .bar {
+    display: none;
+  }
+}
+
 /* why */
 .why-grid {
   display: grid;
