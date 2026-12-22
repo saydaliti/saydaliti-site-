@@ -10,7 +10,11 @@ export const LEAD_SAME_PHONE_MS = 24 * 60 * 60 * 1000;
 export const LEAD_WINDOW_MS = 60 * 60 * 1000;
 /** all sources together, per day: a flood stops here */
 export const LEAD_MAX_PER_DAY = 300;
-export const LEAD_ALLOWED_ORIGINS = ["https://saydaliti.site", "https://www.saydaliti.site"];
+export const LEAD_ALLOWED_ORIGINS = ["https://saydaliti.site", "https://www.saydaliti.site", "https://dawa.saydaliti.site"];
+/** where a request came from, kept in saydaliti_leads.source: «دليل الدواء» asks for a prescription-reading subscription */
+export function leadSource(origin: string): "site" | "dawa_rx" {
+  return origin === "https://dawa.saydaliti.site" ? "dawa_rx" : "site";
+}
 
 export const GOVERNORATES = [
   "القاهرة", "الجيزة", "الإسكندرية", "القليوبية", "الدقهلية", "الشرقية", "الغربية", "المنوفية", "البحيرة", "كفر الشيخ",
