@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- صيدليتي — Open Graph picture (1200×630) for saydaliti.site. Rendered to site/public/og.png by
-     scripts/make_site_og.cjs (Playwright). Uses the site's own font, logo and phone screenshot. -->
+     scripts/make_site_og.cjs (Playwright). Uses the site's own font, logo and phone screenshot.
+     v1.32: «foudio» sits above the last letter of «صيدليتي», as in the logo. -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Cairo;font-weight:700;src:url(../src/brand/fonts/cairo-arabic-700-normal.woff2) format("woff2")}
@@ -11,6 +12,8 @@ body{width:1200px;height:630px;overflow:hidden;font-family:Cairo,sans-serif;colo
 .t{position:absolute;right:70px;top:90px;width:640px}
 .brand{display:flex;align-items:center;gap:18px;font-size:44px;font-weight:700}
 .brand img{width:88px;height:88px;border-radius:20px}
+.brand .w{position:relative}
+.brand .w .fd{position:absolute;left:-19px;top:-8px;width:49px;height:auto;border-radius:0}
 h1{font-size:62px;line-height:1.25;margin:40px 0 0}
 h1 em{font-style:normal;color:#81f8b8}
 p{font-size:28px;color:#cfe9dc;margin:26px 0 0}
@@ -18,7 +21,7 @@ p{font-size:28px;color:#cfe9dc;margin:26px 0 0}
 .ph{position:absolute;left:90px;top:70px;width:250px;height:520px;background:#0d2418;border-radius:40px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-4deg)}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px}
 </style></head><body>
-<div class="t"><div class="brand"><img src="../public/logo-hero.png" alt="">صيدليتي</div>
+<div class="t"><div class="brand"><img src="../public/logo-hero.png" alt=""><span class="w">صيدليتي<img class="fd" src="./foudio-lockup.png" alt="foudio"></span></div>
 <h1>صيدليتك كلها في برنامج واحد<br><em>بيشتغل حتى من غير نت</em></h1>
 <p>بيع · مخزون وصلاحية · موسوعة الدواء · توصيل · فروع</p></div>
 <div class="url">saydaliti.site</div>
