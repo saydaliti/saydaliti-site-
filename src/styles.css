@@ -172,6 +172,14 @@ select:focus-visible,
   border-bottom-color: var(--line);
   box-shadow: 0 2px 14px rgba(20, 38, 28, 0.08);
 }
+.nav.scrolled .wm .fd,
+footer.site .wm .fd {
+  display: none;
+}
+.nav.scrolled .wm .fd.on-light,
+footer.site .wm .fd.on-light {
+  display: block;
+}
 .nav.scrolled .links a {
   color: var(--muted);
 }
