@@ -367,6 +367,7 @@ main h2 {
 /* hover: a box's green edge darkens to the brand green (mouse only — a tap on a phone leaves nothing behind) */
 @media (hover: hover) {
   .why-grid .card:hover,
+  .move-cards .card:hover,
   .mini:hover,
   .plan:not(.hl):hover,
   .faq-list details:hover,
@@ -617,6 +618,71 @@ main h2 {
   color: var(--muted);
   font-size: 0.85rem;
   text-align: center;
+}
+
+/* «بياناتك تيجي معاك»: moving from the pharmacy's old program (4 cards, 3 numbered steps, one WhatsApp button) */
+.move h2 {
+  color: var(--primary);
+}
+.move h2,
+.move p {
+  text-wrap: balance; /* no single word left alone on the last line */
+}
+.move-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.move-cards .card {
+  margin: 0;
+  padding: 20px 16px;
+  text-align: center;
+}
+.move-cards .ic {
+  width: 34px;
+  height: 34px;
+  color: var(--primary);
+  stroke-width: 1.6;
+}
+.move-cards h3 {
+  font-size: 1.05rem;
+  margin: 8px 0 4px;
+}
+.move-cards p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 16px;
+  margin: 28px 0;
+  padding: 0;
+}
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+.steps li::before {
+  content: counter(step);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.move .actions {
+  justify-content: center;
 }
 
 /* plans */
@@ -913,6 +979,7 @@ footer.site .logo {
 }
 
 @media (max-width: 960px) {
+  .move-cards,
   .why-grid,
   .plan-grid {
     grid-template-columns: 1fr 1fr;
@@ -965,6 +1032,17 @@ footer.site .logo {
   }
   .mini-grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .steps {
+    grid-auto-flow: row;
+    gap: 14px;
+    margin: 22px 0;
+  }
+  .move-cards {
+    gap: 12px;
+  }
+  .move-cards .card {
+    padding: 16px 10px;
   }
   .final,
   .panel {
