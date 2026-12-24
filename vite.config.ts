@@ -1,16 +1,17 @@
 // صيدليتي — الموقع التسويقي saydaliti.site: Vite build for GitHub Pages. At build time only: a strict
-// Content-Security-Policy <meta> (scripts and styles from this site only, network only to the `lead` function,
+// Content-Security-Policy <meta> (scripts and styles from this site only, network only to Supabase: the `lead` function, the published
+// texts and the uploaded videos,
 // no frames, no plugins). No service worker: a marketing page should always show the latest text.
 import { defineConfig, type Plugin } from "vite";
-import { SUPABASE_URL } from "./src/config";
+import { MEDIA_URL, SUPABASE_URL } from "./src/config";
 
 export const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
-  "img-src 'self' data:",
+  `img-src 'self' data: ${MEDIA_URL}/`,
   "font-src 'self'",
-  "media-src 'self'",
+  `media-src 'self' ${MEDIA_URL}/`,
   `connect-src ${SUPABASE_URL}`,
   "object-src 'none'",
   "base-uri 'none'",

@@ -620,6 +620,22 @@ main h2 {
 }
 
 /* plans */
+.offer {
+  max-width: 720px;
+  margin: 0 auto 30px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--mint-ink);
+  text-align: center;
+}
+.offer strong {
+  display: block;
+  font-size: 1.25rem;
+}
+.offer p {
+  margin: 4px 0 0;
+}
 .plan-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -665,6 +681,8 @@ main h2 {
   color: var(--primary);
   font-weight: 700;
   font-size: 1.45rem;
+  line-height: 1.4;
+  white-space: pre-line; /* a price may take two lines (a year / a month) */
   margin: 4px 0 6px;
 }
 .plan .checks {
