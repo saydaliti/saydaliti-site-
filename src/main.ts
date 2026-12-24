@@ -1,12 +1,14 @@
 // صيدليتي — الموقع التسويقي saydaliti.site. The content is plain HTML (search engines read it); this script only:
 // fills the form choices, sends the trial request to the Edge Function `lead`, prepares the WhatsApp links with a
 // ready message, shows a tidy frame where a feature picture is not there yet, runs the feature tabs (WAI-ARIA, keyboard)
+// puts the texts / prices / videos published from the developer app over the built-in ones (site-content.ts)
 // and turns the top bar white once the hero has scrolled away. Without JavaScript every feature panel is simply shown.
 import "./styles.css";
-import { FUNCTIONS_URL, SALES_PHONE } from "./config";
+import { DEV_APP_ORIGIN, FUNCTIONS_URL, MEDIA_URL, SALES_PHONE, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./config";
 import { BRANCH_CHOICES, GOVERNORATES, toWaDigits, validateLead, whatsappLink } from "./lead-rules";
+import { applyContent, PREVIEW_CONTENT, PREVIEW_READY, readContent } from "./site-content";
 
-const WA = toWaDigits(SALES_PHONE);
+let WA = toWaDigits(SALES_PHONE);
 
 /** an Arabic message written by the `lead` function — the only error text shown as is (never a browser's English) */
 class ServerMessage extends Error {}
@@ -59,6 +61,7 @@ let sending = false;
 
 async function submit(form: HTMLFormElement): Promise<void> {
   if (sending) return;
+  if (inPreview) return; // the developer app's preview sends nothing
   const msg = form.querySelector<HTMLElement>(".form-msg")!;
   const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
   const v = values(form);
@@ -162,6 +165,42 @@ function setupNav(): void {
   io.observe(hero);
 }
 
+const inPreview = window.parent !== window && new URLSearchParams(location.search).has("preview");
+
+function show(raw: unknown): void {
+  const content = readContent(raw);
+  applyContent(document, content, MEDIA_URL);
+  if (content.text["contact.wa"]) {
+    WA = toWaDigits(content.text["contact.wa"]);
+    setWhatsappLinks();
+  }
+}
+
+/** what was published from the developer app. No answer, no net, an old browser → the page stays as it is. */
+async function showPublished(): Promise<void> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/saydaliti_site_content`, {
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+      credentials: "omit",
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) show(await res.json());
+  } catch {
+    // the built-in texts are complete on their own
+  }
+}
+
+/** inside the developer app: show the draft it sends (from that one address only), nothing is saved here */
+function showPreview(): void {
+  window.addEventListener("message", (e) => {
+    if (e.origin !== DEV_APP_ORIGIN || e.source !== window.parent || !e.data || e.data.type !== PREVIEW_CONTENT) return;
+    show(e.data.content);
+    if (typeof e.data.at === "string" && /^[#.][a-z]+$/.test(e.data.at)) document.querySelector(e.data.at)?.scrollIntoView();
+  });
+  window.parent.postMessage({ type: PREVIEW_READY }, DEV_APP_ORIGIN);
+}
+
 function start(): void {
   setWhatsappLinks();
   guardShots();
@@ -175,6 +214,8 @@ function start(): void {
       void submit(form);
     });
   }
+  if (inPreview) showPreview();
+  else void showPublished();
 }
 
 start();
