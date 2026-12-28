@@ -2,11 +2,12 @@
 // fills the form choices, sends the trial request to the Edge Function `lead`, prepares the WhatsApp links with a
 // ready message, shows a tidy frame where a feature picture is not there yet, runs the feature tabs (WAI-ARIA, keyboard)
 // puts the texts / prices / videos published from the developer app over the built-in ones (site-content.ts)
+// (until the answer comes, the two video frames show only the logo: a replaced video never flashes)
 // and turns the top bar white once the hero has scrolled away. Without JavaScript every feature panel is simply shown.
 import "./styles.css";
 import { DEV_APP_ORIGIN, FUNCTIONS_URL, MEDIA_URL, SALES_PHONE, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./config";
 import { BRANCH_CHOICES, GOVERNORATES, toWaDigits, validateLead, whatsappLink } from "./lead-rules";
-import { applyContent, PREVIEW_CONTENT, PREVIEW_READY, readContent } from "./site-content";
+import { applyContent, PREVIEW_CONTENT, PREVIEW_READY, readContent, SLOT_IDS, VIDEO_SLOTS, type SiteContent } from "./site-content";
 
 let WA = toWaDigits(SALES_PHONE);
 
@@ -172,25 +173,102 @@ const inPreview = window.parent !== window && new URLSearchParams(location.searc
 function show(raw: unknown): void {
   const content = readContent(raw);
   applyContent(document, content, MEDIA_URL);
+  showVideos(content);
+  pricesReady();
   if (content.text["contact.wa"]) {
     WA = toWaDigits(content.text["contact.wa"]);
     setWhatsappLinks();
   }
 }
 
-/** what was published from the developer app. No answer, no net, an old browser → the page stays as it is. */
-async function showPublished(): Promise<void> {
+const videoOf = (slot: (typeof SLOT_IDS)[number]) => document.querySelector<HTMLVideoElement>(VIDEO_SLOTS[slot].box);
+
+/**
+ * The page's HTML names its own videos in data-src / data-poster only, so nothing is drawn before we know which video
+ * is live: the uploaded one (put by applyContent) or, when nothing was uploaded for this place, the page's own.
+ */
+function showVideos(content: SiteContent): void {
+  for (const slot of SLOT_IDS) {
+    const el = videoOf(slot);
+    if (!el || el.paused === false) continue;
+    if (!content.video[slot]) {
+      const source = document.createElement("source");
+      source.src = el.dataset.src!;
+      source.type = "video/mp4";
+      el.poster = el.dataset.poster!;
+      el.replaceChildren(source);
+      el.load();
+    }
+    el.controls = true;
+    // the logo stays until the picture is here, so there is no empty frame in between
+    const uncover = () => el.removeAttribute("data-wait");
+    const picture = new Image();
+    picture.onload = picture.onerror = uncover;
+    picture.src = el.poster;
+    window.setTimeout(uncover, 6000);
+  }
+}
+
+/** prices wait (their place is kept) while the answer is on its way, for 4 seconds at most; the text stays in the HTML */
+const pricesReady = () => document.documentElement.classList.remove("prices-wait");
+
+const pause = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+async function askPublished(ms: number): Promise<unknown> {
+  const stop = new AbortController(); // not AbortSignal.timeout: iPhones before iOS 16 don't have it
+  const timer = window.setTimeout(() => stop.abort(), ms);
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/saydaliti_site_content`, {
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
       credentials: "omit",
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: stop.signal,
     });
-    if (res.ok) show(await res.json());
-  } catch {
-    // the built-in texts are complete on their own
+    if (!res.ok) throw new Error(String(res.status));
+    return await res.json();
+  } finally {
+    window.clearTimeout(timer);
   }
+}
+
+/** what was published from the developer app: three tries, each more patient (a slow line is not a failure) */
+async function loadPublished(): Promise<{ content: unknown } | null> {
+  for (const [wait, ms] of [[0, 10000], [1000, 15000], [3000, 25000]]) {
+    try {
+      if (wait) await pause(wait);
+      return { content: await askPublished(ms) };
+    } catch {
+      // next try
+    }
+  }
+  return null;
+}
+
+/** No answer → the built-in texts stay (they are complete on their own). A video may have been replaced, so its frame
+ *  says so and offers another try instead of showing one that may be old. */
+async function showPublished(request: ReturnType<typeof loadPublished>): Promise<void> {
+  window.setTimeout(pricesReady, 4000);
+  const got = await request;
+  if (got) return show(got.content);
+  pricesReady();
+  const boxes = SLOT_IDS.flatMap((slot) => {
+    const el = videoOf(slot);
+    if (!el) return [];
+    const box = document.createElement("p");
+    box.className = "video-fail";
+    box.setAttribute("role", "status");
+    const again = document.createElement("button");
+    again.type = "button";
+    again.className = "btn outline";
+    again.textContent = "جرّب تاني";
+    again.addEventListener("click", () => {
+      for (const b of boxes) b.remove();
+      void showPublished(loadPublished());
+    });
+    box.append("الفيديو ما فتحش. اتأكد من النت.", again);
+    el.after(box);
+    return [box];
+  });
 }
 
 /** inside the developer app: show the draft it sends (from that one address only), nothing is saved here */
@@ -200,6 +278,7 @@ function showPreview(): void {
     show(e.data.content);
     if (typeof e.data.at === "string" && /^[#.][a-z]+$/.test(e.data.at)) document.querySelector(e.data.at)?.scrollIntoView();
   });
+  pricesReady();
   window.parent.postMessage({ type: PREVIEW_READY }, DEV_APP_ORIGIN);
 }
 
@@ -217,7 +296,10 @@ function start(): void {
     });
   }
   if (inPreview) showPreview();
-  else void showPublished();
+  else void showPublished(published!);
 }
 
-start();
+const published = inPreview ? null : loadPublished();
+document.documentElement.classList.add("prices-wait");
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+else start();
