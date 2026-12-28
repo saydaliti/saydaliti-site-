@@ -23,7 +23,7 @@ function saydalitiSite(): Plugin {
     name: "saydaliti-site-build",
     apply: "build",
     transformIndexHtml(html) {
-      return html.replace("<!--CSP-->", `<meta http-equiv="Content-Security-Policy" content="${CSP}" />`);
+      return html.replace("<!--CSP-->", `<meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <link rel="preconnect" href="${SUPABASE_URL}" crossorigin />`);
     },
   };
 }

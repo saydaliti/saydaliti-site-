@@ -405,6 +405,25 @@ main h2 {
   aspect-ratio: 16 / 9;
   background: #224e35;
 }
+/* until the page knows which video is live (main.ts showVideos): the logo on the same green, never an old picture */
+figure video[data-wait] {
+  background: #224e35 url("/logo-mark.png") center / 96px no-repeat;
+}
+.video-fail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+.prices-wait .plan .price {
+  visibility: hidden;
+}
 .demo-note {
   margin: 12px 0 0;
   color: var(--muted);

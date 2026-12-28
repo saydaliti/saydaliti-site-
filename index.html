@@ -20,6 +20,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- async: the request for the published content leaves as soon as the script is here, not after the whole page -->
+    <script type="module" async src="./src/main.ts"></script>
     <link rel="icon" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <script type="application/ld+json">
@@ -88,10 +90,8 @@
           <p class="sub">جولة في البرنامج في دقيقتين ونص: البيع وتنبيه التداخلات، الصلاحية والنواقص، الأرباح، التوصيل، تقفيل الشيفت، التأمين، والنسخ الاحتياطي.</p>
           <figure class="browser demo-video">
             <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <video controls playsinline preload="none" poster="./video/saydaliti-tour-poster.jpg" width="1280" height="720" aria-label="فيديو جولة في برنامج صيدليتي">
-              <source src="./video/saydaliti-tour.mp4" type="video/mp4" />
-              <a href="./video/saydaliti-tour.mp4">شوف فيديو البرنامج</a>
-            </video>
+            <video data-wait data-src="./video/saydaliti-tour.mp4" data-poster="./video/saydaliti-tour-poster.jpg" playsinline preload="none" width="1280" height="720" aria-label="فيديو جولة في برنامج صيدليتي"></video>
+            <noscript><p class="video-fail">الفيديو محتاج JavaScript يكون شغّال في المتصفح.</p></noscript>
           </figure>
           <p class="demo-note">الفيديو بالصوت، والأسماء والأرقام اللي فيه بيانات تجربة.</p>
         </div>
@@ -196,10 +196,8 @@
             <p class="dawa-note">البحث شغال من غير نت، وينفع تثبّته على الموبايل زي التطبيق.</p>
           </div>
           <figure class="dawa-phone">
-            <video controls playsinline preload="none" poster="./video/dawa-guide-poster.jpg" width="720" height="1280" aria-label="فيديو دليل الدواء على الموبايل">
-              <source src="./video/dawa-guide.mp4" type="video/mp4" />
-              <a href="./video/dawa-guide.mp4">شوف فيديو دليل الدواء</a>
-            </video>
+            <video data-wait data-src="./video/dawa-guide.mp4" data-poster="./video/dawa-guide-poster.jpg" playsinline preload="none" width="720" height="1280" aria-label="فيديو دليل الدواء على الموبايل"></video>
+            <noscript><p class="video-fail">الفيديو محتاج JavaScript يكون شغّال في المتصفح.</p></noscript>
             <figcaption>الفيديو بالصوت. قراءة الروشتة اللي فيه لسه جاية قريب على الموقع.</figcaption>
           </figure>
         </div>
@@ -298,6 +296,5 @@
       </div>
     </footer>
     <a class="float" data-wa="float" href="https://wa.me/201006986920" target="_blank" rel="noopener noreferrer" aria-label="كلّمنا واتساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1 2 .8c-.3 1.3-1.3 2-2.5 1.9-3.3-.4-6.3-3.4-6.7-6.7-.1-1.2.6-2.2 1.9-2.5l.8 2z"/></svg></a>
-    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
