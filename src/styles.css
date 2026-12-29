@@ -737,11 +737,9 @@ figure video[data-wait] {
 /* plans */
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   align-items: stretch;
-  max-width: 800px;
-  margin: 0 auto;
 }
 .plan {
   position: relative;
@@ -1016,6 +1014,11 @@ footer.site .logo {
 }
 
 @media (max-width: 960px) {
+  .plan-grid {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    row-gap: 26px;
+  }
   .move-cards,
   .why-grid {
     grid-template-columns: 1fr 1fr;
@@ -1102,14 +1105,10 @@ footer.site .logo {
 }
 @media (max-width: 480px) {
   .why-grid,
-  .plan-grid,
   .mini-grid,
   .dawa-cards,
   .grid2 {
     grid-template-columns: 1fr;
-  }
-  .plan-grid {
-    row-gap: 26px;
   }
   .tab span {
     font-size: 0.85rem;
