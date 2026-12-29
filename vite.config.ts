@@ -31,5 +31,6 @@ function saydalitiSite(): Plugin {
 export default defineConfig({
   base: "./",
   plugins: [saydalitiSite()],
-  build: { outDir: "dist", emptyOutDir: true, sourcemap: false, target: "es2022", assetsInlineLimit: 0 },
+  // learn/ = the tutorial videos page (saydaliti.site/learn/); its videos are in public/learn/v/
+  build: { rollupOptions: { input: ["index.html", "learn/index.html"] }, outDir: "dist", emptyOutDir: true, sourcemap: false, target: "es2022", assetsInlineLimit: 0 },
 });
