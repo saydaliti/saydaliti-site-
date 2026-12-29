@@ -1,0 +1,51 @@
+/* صيدليتي — صفحة فيديوهات الشرح. Brand (colours, Cairo, buttons) from brand/brand.css; below is this page only.
+   No inline styles (CSP style-src 'self'). */
+@import "../brand/brand.css";
+
+[hidden] { display: none !important; }
+body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; }
+.bar { background: linear-gradient(160deg, var(--brand), var(--brand-deep)); color: #fff; padding-top: env(safe-area-inset-top); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+.logo img { border-radius: 9px; }
+.help { color: var(--mint); padding: 10px 0; }
+.bar :focus-visible { outline-color: var(--mint); }
+
+.intro { padding-block: 22px 14px; }
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 0; }
+.intro p { margin: 4px 0 0; color: var(--muted); }
+.progress { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-weight: 700; }
+progress { flex: 1; height: 10px; border: 0; border-radius: 99px; overflow: hidden; background: var(--line); appearance: none; }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--ok); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--ok); border-radius: 99px; }
+
+.player { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 8px; }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #173c28; }
+.about { padding: 14px 16px 16px; }
+.about h2 { font-size: 1.2rem; margin: 0; }
+.about p { margin: 2px 0 0; color: var(--muted); }
+.about .fail { color: var(--danger); font-weight: 700; margin-top: 8px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.acts .btn { min-height: 44px; }
+#go { width: 100%; margin-top: 14px; min-height: 48px; }
+#mark[aria-pressed="true"] { background: #e3f4ea; color: var(--ok); border-color: var(--ok); }
+
+.group h2 { font-size: 1.1rem; margin: 26px 0 8px; }
+.group ul { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.row { display: flex; align-items: center; }
+.row + .row { border-top: 1px solid var(--line); }
+.row.now { background: #e9f3ed; }
+.open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.num { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--line); font-weight: 700; }
+.now .num { background: var(--primary); color: #fff; }
+.words { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.5; }
+.words small { color: var(--muted); font-size: 0.86rem; }
+.time { flex: none; color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.check { flex: none; width: 44px; height: 44px; margin-inline-end: 8px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; color: transparent; font: 700 1rem "Cairo", sans-serif; position: relative; }
+.check::before { content: ""; position: absolute; inset: 8px; border: 2px solid #6a8a79; border-radius: 50%; }
+.seen .check { color: #fff; }
+.check { z-index: 0; }
+.seen .check::before { background: var(--ok); border-color: var(--ok); z-index: -1; }
+.note { color: var(--muted); font-size: 0.88rem; margin: 18px 0 0; }

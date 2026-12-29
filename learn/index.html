@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <!--CSP-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#224e35" />
+    <meta name="color-scheme" content="light" />
+    <title>صيدليتي — فيديوهات الشرح</title>
+    <meta name="description" content="فيديوهات قصيرة بالترتيب، من أول دخول لحد النسخ الاحتياطي." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:site_name" content="صيدليتي" />
+    <meta property="og:title" content="صيدليتي — فيديوهات الشرح" />
+    <meta property="og:description" content="اتعلّم البرنامج خطوة بخطوة، كل فيديو حوالي دقيقة." />
+    <meta property="og:image" content="https://saydaliti.site/og.jpg" />
+    <link rel="icon" href="../icon-192.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <script type="module" src="../src/learn/main.ts"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <span class="logo"><img src="../logo-mark.png" alt="" width="36" height="36" />صيدليتي</span>
+        <a class="help" href="https://wa.me/201006986920" target="_blank" rel="noopener noreferrer">محتاج مساعدة؟</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <h1>اتعلّم صيدليتي خطوة بخطوة</h1>
+        <p>فيديوهات قصيرة بالترتيب، من أول دخول لحد النسخ الاحتياطي.</p>
+        <div class="progress"><span id="count" role="status"></span><progress id="bar" aria-labelledby="count"></progress></div>
+      </section>
+      <section class="player" id="player" aria-labelledby="title">
+        <video id="video" controls playsinline preload="none"></video>
+        <div class="about">
+          <h2 id="title"></h2>
+          <p id="text"></p>
+          <p class="fail" id="fail" role="alert" hidden>الفيديو مش بيفتح دلوقتي. راجع النت وجرّب تاني.</p>
+          <div id="after" hidden><button class="btn primary" type="button" id="go"></button></div>
+          <div class="acts">
+            <button class="btn" type="button" id="prev">اللي قبله</button>
+            <button class="btn" type="button" id="next">اللي بعده</button>
+            <button class="btn" type="button" id="mark" aria-pressed="false"></button>
+          </div>
+        </div>
+      </section>
+      <div id="list"></div>
+      <p class="note">علامة «شوفته» بتتحفظ على الجهاز اللي بتتفرج منه.</p>
+      <noscript><p class="note">الصفحة محتاجة JavaScript عشان تفتح الفيديوهات.</p></noscript>
+    </main>
+  </body>
+</html>
