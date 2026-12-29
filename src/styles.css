@@ -246,6 +246,36 @@ footer.site .wm .fd.on-light {
   color: var(--mint);
   font-weight: 700;
 }
+/* the launch offer: the first thing on the page, across both columns */
+.offer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--mint-ink);
+  text-align: start;
+}
+.offer strong {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.4;
+}
+.hero .offer p {
+  margin: 4px 0 0;
+  max-width: none;
+  color: inherit;
+  font-size: 1rem;
+}
+.offer .btn {
+  flex: none;
+}
+.hero .offer :focus-visible {
+  outline-color: var(--mint-ink);
+}
 .devices {
   position: relative;
   height: 380px;
@@ -705,27 +735,13 @@ figure video[data-wait] {
 }
 
 /* plans */
-.offer {
-  max-width: 720px;
-  margin: 0 auto 30px;
-  padding: 16px 22px;
-  border-radius: 20px;
-  background: var(--mint);
-  color: var(--mint-ink);
-  text-align: center;
-}
-.offer strong {
-  display: block;
-  font-size: 1.25rem;
-}
-.offer p {
-  margin: 4px 0 0;
-}
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
   align-items: stretch;
+  max-width: 800px;
+  margin: 0 auto;
 }
 .plan {
   position: relative;
@@ -765,10 +781,12 @@ figure video[data-wait] {
 .plan .price {
   color: var(--primary);
   font-weight: 700;
-  font-size: 1.45rem;
-  line-height: 1.4;
-  white-space: pre-line; /* a price may take two lines (a year / a month) */
+  line-height: 1.6;
+  white-space: pre-line; /* a year / a month / each extra branch */
   margin: 4px 0 6px;
+}
+.plan .price::first-line {
+  font-size: 1.45rem;
 }
 .plan .checks {
   flex: 1;
@@ -999,12 +1017,8 @@ footer.site .logo {
 
 @media (max-width: 960px) {
   .move-cards,
-  .why-grid,
-  .plan-grid {
+  .why-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .plan-grid {
-    row-gap: 26px;
   }
   .panel {
     grid-template-columns: 1fr;
@@ -1018,6 +1032,18 @@ footer.site .logo {
   .hero .wrap,
   .final {
     grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 20px;
+  }
+  .offer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    text-align: center;
+  }
+  .offer strong {
+    font-size: 1.3rem;
   }
   .hero h1 {
     font-size: 1.9rem;
@@ -1081,6 +1107,9 @@ footer.site .logo {
   .dawa-cards,
   .grid2 {
     grid-template-columns: 1fr;
+  }
+  .plan-grid {
+    row-gap: 26px;
   }
   .tab span {
     font-size: 0.85rem;
