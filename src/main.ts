@@ -17,6 +17,9 @@ const HELLO = "أهلاً، عايز أعرف تفاصيل برنامج صيدل
 /** the button of «بياناتك تيجي معاك»: the pharmacist only adds the name of the program they use now */
 const MOVE = "أهلاً، عايز أنقل بيانات الصيدلية على برنامج صيدليتي. برنامجي الحالي اسمه: ";
 
+/** the launch offer at the top of the page */
+const OFFER = "أهلاً، عايز أحجز مكان في عرض أول 10 صيدليات (أول سنة مجانًا). اسم الصيدلية: ";
+
 export function trialMessage(f: { pharmacyName?: string; contactName?: string; phone?: string; governorate?: string; branches?: string }): string {
   const lines = ["أهلاً، عايز أطلب تجربة برنامج صيدليتي."];
   if (f.pharmacyName) lines.push(`الصيدلية: ${f.pharmacyName}`);
@@ -28,7 +31,7 @@ export function trialMessage(f: { pharmacyName?: string; contactName?: string; p
 }
 
 function setWhatsappLinks(): void {
-  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-wa]")) a.href = whatsappLink(WA, a.dataset.wa === "move" ? MOVE : HELLO);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-wa]")) a.href = whatsappLink(WA, a.dataset.wa === "move" ? MOVE : a.dataset.wa === "offer" ? OFFER : HELLO);
 }
 
 /** a feature picture that is missing → a calm frame with its caption (never a broken-image icon) */
