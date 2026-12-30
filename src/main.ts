@@ -17,8 +17,8 @@ const HELLO = "أهلاً، عايز أعرف تفاصيل برنامج صيدل
 /** the button of «بياناتك تيجي معاك»: the pharmacist only adds the name of the program they use now */
 const MOVE = "أهلاً، عايز أنقل بيانات الصيدلية على برنامج صيدليتي. برنامجي الحالي اسمه: ";
 
-/** the launch offer at the top of the page */
-const OFFER = "أهلاً، عايز أحجز مكان في عرض أول 10 صيدليات (أول سنة مجانًا). اسم الصيدلية: ";
+/** the offer at the top of the page, when there is one */
+const OFFER = "أهلاً، عايز أحجز مكان في العرض اللي على الموقع. اسم الصيدلية: ";
 
 export function trialMessage(f: { pharmacyName?: string; contactName?: string; phone?: string; governorate?: string; branches?: string }): string {
   const lines = ["أهلاً، عايز أطلب تجربة برنامج صيدليتي."];

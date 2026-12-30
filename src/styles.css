@@ -259,6 +259,9 @@ footer.site .wm .fd.on-light {
   color: var(--mint-ink);
   text-align: start;
 }
+.offer[hidden] {
+  display: none;
+}
 .offer strong {
   display: block;
   font-size: 1.45rem;
@@ -1036,7 +1039,7 @@ footer.site .logo {
   .final {
     grid-template-columns: 1fr;
   }
-  .hero {
+  .hero:has(.offer:not([hidden])) {
     padding-top: 20px;
   }
   .offer {
